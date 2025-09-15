@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Clicker</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="scripts/gameInitialization.js"></script>
+</head>
+
+<body>
+    <main>
+        <nav> 
+            <button id="saveButton">📇 Sauvegarder</button> 
+        </nav>
+        <div class="gameContainer">
+            <nav class="playerInfo">
+                <p id="playerName"></p>
+                <div class="displayFlex">
+                    <p id="playerLevel"></p>🧬
+                </div>
+                <div class="displayFlex">
+                    <p id="playerMoney"></p>💰
+                </div>
+            </nav>
+            <div class="zombieContainer"> <img id="zombieImage" src="" alt="Zombie Image">
+                <p id="zombieHealth"></p>
+                <div class="zombieHealthBar">
+                    <div id="zombieHealthProgress" style="width: 100%; height: 20px; background-color: green;"></div>
+                </div>
+            </div>
+        </div>
+        <div class="hotbar">
+            <div id="slingshot" class="hotbar-slot"> <img src="https://via.placeholder.com/64" alt="Item 1"> </div>
+            <div id="knife" class="hotbar-slot"> <img src="https://via.placeholder.com/64" alt="Item 2"> </div>
+            <div id="pistol" class="hotbar-slot"> <img src="https://via.placeholder.com/64" alt="Item 3"> </div>
+        </div>
+    </main>
+</body>
+
+</html>
