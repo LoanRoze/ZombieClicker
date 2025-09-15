@@ -1,0 +1,147 @@
+/* Arrière-plan général */
+body {
+    background-color: #1e1e1e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.displayFlex {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Bouton sauvegarde */
+nav button {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 6px 12px;
+    background: #2f2f2f;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+nav button:hover {
+    background: #444;
+}
+
+/* Conteneur principal */
+.gameContainer {
+    background: url("https://img.freepik.com/free-vector/night-camp-scene-with-tents-forest_1308-71052.jpg") center/cover no-repeat;
+    /* Remplace par ton image */
+    width: 350px;
+    /* largeur fixe */
+    height: 500px;
+    /* hauteur fixe */
+    border-radius: 12px;
+    box-shadow: 0 0 40px 10px rgba(0, 255, 100, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Bandeau en haut (nom + stats) */
+.playerInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Image du zombie */
+.zombieContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* centre même si pas d’image */
+    min-height: 300px;
+    /* réserve l’espace */
+}
+
+#zombieImage {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Vie du zombie */
+#zombieHealth {
+    font-size: 16px;
+    margin: 10px 0 5px 0;
+    font-weight: bold;
+    color: #fff;
+}
+
+.zombieHealthBar {
+    width: 90%;
+    height: 18px;
+    background: #333;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+/* Progression de la vie */
+#zombieHealthProgress {
+    height: 100%;
+    width: 60%;
+    /* par exemple si le zombie a 18/30 HP */
+    background: linear-gradient(90deg, #ffd700, #ff8800);
+    border-radius: 10px 0 0 10px;
+    transition: width 0.3s ease;
+}
+
+/* Hotbar */
+.hotbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+/* Slots individuels */
+.hotbar-slot {
+    width: 70px;
+    height: 70px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 2px solid #444;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Images dans les slots */
+.hotbar-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Effet hover */
+.hotbar-slot:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
