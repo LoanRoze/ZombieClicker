@@ -21,7 +21,7 @@ function updatePlayerStats(player) {
     datas.elementsHTML.playerNameHTML.textContent = stats.name;
     datas.elementsHTML.playerLevelHTML.textContent = stats.xp;
     datas.elementsHTML.playerMoneyHTML.textContent = stats.gold;
-    refreshWeaponList(stats.gold);
+    refreshWeaponList(player, stats.gold);
 }
 function savePlayerData(player) {
     const playerData = player.getStats();
@@ -62,15 +62,15 @@ function buyWeapon(player, weaponName, zombie) {
         player.gold -= weapon.cost;
         weapon.owned = true;
         updatePlayerStats(player);
-        refreshWeaponList(player.gold);
+        refreshWeaponList(player, player.gold);
         player.activateWeapon(weaponName, zombie);
     }
 }
 
 
-function refreshWeaponList(goldOwned) {
-    for (const weaponKey in datas.weaponList) {
-        const weapon = datas.weaponList[weaponKey];
+function refreshWeaponList(player, goldOwned) {
+    for (const weaponKey in player.weapons) {
+        const weapon = player.weapons[weaponKey];
         if (!weapon.owned && goldOwned >= weapon.cost) {
             document.querySelector(`#${weapon.name}`).style.boxShadow = "0 0 15px rgba(0, 255, 100, 0.3)";
         } else if (!weapon.owned && goldOwned < weapon.cost) {
