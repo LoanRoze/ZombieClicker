@@ -7,12 +7,14 @@ class Zombie {
         this.currentType = null;
         this.imageUrl = imageUrl;
         this.health = health;
+        this.maxHealth = health;
     }
 
     reset() {
         const randomType = this.getRandomZombieType();
         this.imageUrl = randomType.imageUrl;
         this.health = randomType.health;
+        this.maxHealth = randomType.health;
         this.currentType = randomType;
 
         this.initializeZombie();
@@ -36,8 +38,8 @@ class Zombie {
     updateZombie() {
         datas.elementsHTML.zombieHealthContainerHTML.textContent = `${this.health} / ${this.currentType.health}`;
         datas.elementsHTML.zombieHealthBarHTML.value = this.health;
-        datas.elementsHTML.zombieHealthBarHTML.max = this.currentType.health;
-        datas.elementsHTML.zombieHealthBarHTML.style.width = `${(this.health / this.types.health) * 100}%`;
+        datas.elementsHTML.zombieHealthBarHTML.max = this.maxHealth;
+        datas.elementsHTML.zombieHealthBarHTML.style.width = `${(this.health / this.maxHealth) * 100}%`;
     }
 
     takeDamage(amount, player) {
